@@ -73,11 +73,6 @@ const InventoryItem = (props) => {
       if (itemId % 2 === 1) {
         return;
       }
-    } else if (isErrorUser()) {
-      // Throw an exception. This will be reported to Backtrace
-      if (itemId % 2 === 1) {
-        throw new Error("Failed to add item to the cart.");
-      }
     }
 
     ShoppingCart.addItem(itemId);
@@ -96,11 +91,6 @@ const InventoryItem = (props) => {
       // Bail out now, don't remove from cart if the item ID is even
       if (itemId % 2 === 0) {
         return;
-      }
-    } else if (isErrorUser()) {
-      // Throw an exception. This will be reported to Backtrace
-      if (itemId % 2 === 0) {
-        throw new Error("Failed to remove item from cart.");
       }
     }
 
@@ -192,16 +182,12 @@ const InventoryItem = (props) => {
                     </div>
                   }
                 >
-                  {!isErrorUser() ? (
-                    <div
+                  <div
                       className="inventory_details_desc large_size"
                       data-test="inventory-item-desc"
                     >
                       {item.desc}
                     </div>
-                  ) : (
-                    <BrokenComponent />
-                  )}
                 </ErrorBoundary>
 
                 <div

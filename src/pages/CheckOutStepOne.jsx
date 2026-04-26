@@ -23,14 +23,6 @@ const CheckOutStepOne = ({ history }) => {
     setFirstName(evt.target.value);
   };
   const handleLastNameChange = (evt) => {
-    if (isProblemUser()) {
-      // Overwrite the firstname also
-      return setFirstName(evt.target.value);
-    } else if (isErrorUser()) {
-      // Fail here with TypeError. This will be reported to Backtrace
-      return setLastName(evt.totallyUndefined.value);
-    }
-
     setLastName(evt.target.value);
   };
   const handlePostalCodeChange = (evt) => {
@@ -43,8 +35,7 @@ const CheckOutStepOne = ({ history }) => {
       return setError("First Name is required");
     }
 
-    // Allow to pass for error_user without lastName, as it is impossible to set (errors are thrown)
-    if (!lastName && !isErrorUser()) {
+    if (!lastName) {
       return setError("Last Name is required");
     }
 

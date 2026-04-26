@@ -44,21 +44,6 @@ const Inventory = ({data}) => {
    */
   /* istanbul ignore next */
   const sortByOption = (event) => {
-    if (isProblemUser()) {
-      // Bail out now if we're problem user so that we have a behaviour which is broken in Chrome only for sort.
-      // select option onclick is not supported in Chrome but works in IE and FF
-      return;
-    } else if (isErrorUser()) {
-      // Send an error with custom attributes to Backtrace
-      BacktraceClient.instance.send("Sorting is broken!", {
-        sortOption: event.target.value,
-        InventoryData,
-      });
-      return alert(
-        "Sorting is broken! This error has been reported to Backtrace."
-      );
-    }
-
     setActiveOption(event.target.value);
 
     switch (event.target.value) {
@@ -112,7 +97,7 @@ const Inventory = ({data}) => {
                       key={item.id}
                       id={item.id}
                       image_url={
-                        isProblemUser() || (isVisualFailure && i === 0)
+                        (isVisualFailure && i === 0)
                           ? "sl-404.jpg"
                           : item.image_url
                       }

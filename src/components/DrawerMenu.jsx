@@ -19,6 +19,8 @@ const DrawerMenu = ({ history }) => {
   const resetStorage = () => {
     // Wipe out our shopping cart now
     ShoppingCart.resetCart();
+    // Navigate to inventory so all buttons re-render with correct state
+    history.push(ROUTES.INVENTORY);
   };
   const aboutLink = isProblemUser()
     ? "https://saucelabs.com/error/404"
@@ -76,6 +78,7 @@ const DrawerMenu = ({ history }) => {
         href="#"
         onClick={(evt) => {
           evt.preventDefault();
+          ShoppingCart.resetCart();
           removeCredentials();
           history.push(ROUTES.LOGIN);
         }}

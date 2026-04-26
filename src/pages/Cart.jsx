@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { withRouter } from "react-router-dom";
 import { ROUTES } from "../utils/Constants";
 import { ShoppingCart } from "../utils/shopping-cart";
@@ -12,6 +12,7 @@ import { isVisualUser } from "../utils/Credentials";
 
 const Cart = ({ history }) => {
   const contents = ShoppingCart.getCartContents();
+  const [cartError, setCartError] = useState("");
   const buttonClass = `checkout_button ${
     isVisualUser() ? "btn_visual_failure" : ""
   }`;
@@ -58,6 +59,11 @@ const Cart = ({ history }) => {
                 customClass={buttonClass}
                 onClick={(evt) => {
                   evt.preventDefault();
+                  if (contents.length === 0) {
+                    setCartError("Your cart is empty. Please add items before checking out.");
+                    return;
+                  }
+                  setCartError("");
                   history.push(ROUTES.CHECKOUT_STEP_ONE);
                 }}
                 size={BUTTON_SIZES.MEDIUM}
@@ -65,6 +71,19 @@ const Cart = ({ history }) => {
                 type={BUTTON_TYPES.ACTION}
               />
             </div>
+            {cartError && (
+              <div
+                data-test="cart-error"
+                style={{
+                  color: "red",
+                  padding: "10px",
+                  fontWeight: "bold",
+                  textAlign: "center",
+                }}
+              >
+                {cartError}
+              </div>
+            )}
           </div>
         </div>
       </div>

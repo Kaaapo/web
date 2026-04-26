@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { withRouter } from "react-router-dom";
 import PropTypes from "prop-types";
 import { isErrorUser, isProblemUser } from "../utils/Credentials";
@@ -12,14 +12,11 @@ import Button, { BUTTON_SIZES, BUTTON_TYPES } from "../components/Button";
 import "./CheckOutStepTwo.css";
 
 const CheckOutStepTwo = ({ history }) => {
+  const [isFinishing, setIsFinishing] = useState(false);
   const clearCart = () => {
     /* istanbul ignore else */
     // No cart clear on order complete for the problem user
     if (isProblemUser()) {
-      return;
-    } else if (isErrorUser()) {
-      // An unfortunate typo! This will be reported to Backtrace
-      ShoppingCart.cesetRart();
       return;
     }
     // Wipe out our shopping cart
@@ -121,12 +118,14 @@ const CheckOutStepTwo = ({ history }) => {
                   label="Finish"
                   onClick={(evt) => {
                     evt.preventDefault();
+                    if (isFinishing) return;
+                    setIsFinishing(true);
                     clearCart();
                     history.push(ROUTES.CHECKOUT_COMPLETE);
                   }}
                   size={BUTTON_SIZES.MEDIUM}
                   testId="finish"
-                  type={BUTTON_TYPES.ACTION}
+                  type={isFinishing ? BUTTON_TYPES.SECONDARY : BUTTON_TYPES.ACTION}
                 />
               </div>
             </div>

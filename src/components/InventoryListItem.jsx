@@ -36,11 +36,6 @@ const InventoryListItem = (props) => {
       if (itemId % 2 === 1) {
         return;
       }
-    } else if (isErrorUser()) {
-      // Throw an exception. This will be reported to Backtrace
-      if (itemId % 2 === 1) {
-        throw new Error("Failed to add item to the cart.");
-      }
     }
 
     ShoppingCart.addItem(itemId);
@@ -60,20 +55,12 @@ const InventoryListItem = (props) => {
       if (itemId % 2 === 0) {
         return;
       }
-    } else if (isErrorUser()) {
-      // Throw an exception. This will be reported to Backtrace
-      if (itemId % 2 === 0) {
-        throw new Error("Failed to remove item from cart.");
-      }
     }
 
     ShoppingCart.removeItem(itemId);
     setItemInCart(false);
   };
   let linkId = id;
-  if (isProblemUser()) {
-    linkId += 1;
-  }
   const itemLink = `${ROUTES.INVENTORY_LIST}?id=${linkId}`;
 
   /**
